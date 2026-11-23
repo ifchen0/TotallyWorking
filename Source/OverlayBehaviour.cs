@@ -89,7 +89,7 @@ namespace TotallyWorking
                 WindowDisguise.Restore();
             // Play mode can be shade only: no fake code and no feed. Treated as off for the feed, so switching
             // to work mode starts the feed from that moment instead of replaying what happened meanwhile.
-            if (ShadeOnly)
+            if (ShadeOnly || WindowAlpha.Applied)
             {
                 wasOn = false;
                 return;
@@ -185,7 +185,8 @@ namespace TotallyWorking
                 lastScrollTime = Time.unscaledTime;
                 return;
             }
-            if (Event.current.type != EventType.Repaint)
+            // A see-through window hides the game by itself: no layer and no text are drawn.
+            if (Event.current.type != EventType.Repaint || WindowAlpha.Applied)
                 return;
 
             var screen = new Rect(0f, 0f, Screen.width, Screen.height);

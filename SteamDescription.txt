@@ -5,7 +5,7 @@ Press [b]F9[/b] to switch between [b]play mode[/b] and [b]work mode[/b], and [b]
 
 While the overlay is on, the game window also takes Notepad's icon and a title of your choice ("build.log - Notepad" by default) in the title bar, Alt+Tab and the taskbar. Windows only; a taskbar pin keeps the RimWorld icon.
 
-[b]See-through window[/b] (off by default, Windows only): instead of the black layer, the whole game window turns see-through, so your real work shows through the game. The darkness of each mode sets how see-through it is. Works in windowed and borderless mode, not in exclusive fullscreen.
+[b]See-through window[/b] (off by default, Windows only): instead of the black layer, the whole game window turns see-through, so your real work shows through the game. The darkness of each mode sets how see-through it is, and no code or names are drawn. Works in windowed and borderless mode, not in exclusive fullscreen.
 
 Scroll the mouse wheel up to read back through earlier lines. The game still zooms as usual, and the view returns to the newest lines after 5 seconds.
 

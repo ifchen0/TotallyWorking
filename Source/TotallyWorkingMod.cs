@@ -64,6 +64,8 @@ namespace TotallyWorking
     {
         public static OverlaySettings Settings;
         public static TotallyWorkingMod Instance;
+        private Vector2 settingsScroll;
+        private float settingsHeight;
 
         public TotallyWorkingMod(ModContentPack content) : base(content)
         {
@@ -91,15 +93,13 @@ namespace TotallyWorking
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            var listing = new Listing_Standard();
-            listing.Begin(inRect);
+            // One column inside a scroll view: without maxOneColumn the listing wraps overflow into a
+            // second column off the right edge, so the scroll view never grows.
+            var view = new Rect(0f, 0f, inRect.width - 16f, Mathf.Max(inRect.height, settingsHeight));
+            Widgets.BeginScrollView(inRect, ref settingsScroll, view);
+            var listing = new Listing_Standard { maxOneColumn = true };
+            listing.Begin(view);
             listing.Label("TotW_KeyHint".Translate(TotallyWorkingDefOf.TotallyWorking_CycleOverlay.MainKeyLabel));
-            listing.Gap();
-            // Window options first: on some screens the bottom of the settings dialog is cut off.
-            listing.CheckboxLabeled("TotW_SeeThroughWindow".Translate(), ref Settings.seeThroughWindow, "TotW_SeeThroughWindow_Desc".Translate());
-            listing.CheckboxLabeled("TotW_DisguiseWindow".Translate(), ref Settings.disguiseWindow, "TotW_DisguiseWindow_Desc".Translate());
-            if (Settings.disguiseWindow)
-                Settings.windowTitle = listing.TextEntryLabeled("TotW_WindowTitle".Translate(), Settings.windowTitle);
             listing.Gap();
             listing.Label("TotW_LightOpacity".Translate(Mathf.RoundToInt(Settings.lightOpacity * 100)));
             Settings.lightOpacity = Mathf.Round(listing.Slider(Settings.lightOpacity, 0.1f, 1f) * 20f) / 20f;
@@ -123,7 +123,14 @@ namespace TotallyWorking
             listing.CheckboxLabeled("TotW_ShowSummary".Translate(), ref Settings.showSummary, "TotW_ShowSummary_Desc".Translate());
             listing.Gap();
             listing.CheckboxLabeled("TotW_LogOnly".Translate(), ref Settings.logOnly, "TotW_LogOnly_Desc".Translate());
+            listing.Gap();
+            listing.CheckboxLabeled("TotW_SeeThroughWindow".Translate(), ref Settings.seeThroughWindow, "TotW_SeeThroughWindow_Desc".Translate());
+            listing.CheckboxLabeled("TotW_DisguiseWindow".Translate(), ref Settings.disguiseWindow, "TotW_DisguiseWindow_Desc".Translate());
+            if (Settings.disguiseWindow)
+                Settings.windowTitle = listing.TextEntryLabeled("TotW_WindowTitle".Translate(), Settings.windowTitle);
+            settingsHeight = listing.CurHeight;
             listing.End();
+            Widgets.EndScrollView();
         }
     }
 }
