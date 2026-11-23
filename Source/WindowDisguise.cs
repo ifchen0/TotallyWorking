@@ -91,7 +91,7 @@ namespace TotallyWorking
 
         private static bool IsWindows => Environment.OSVersion.Platform == PlatformID.Win32NT;
 
-        private static IntPtr FindGameWindow()
+        internal static IntPtr FindGameWindow()
         {
             uint pid = (uint)Process.GetCurrentProcess().Id;
             IntPtr found = IntPtr.Zero;

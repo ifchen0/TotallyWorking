@@ -22,6 +22,7 @@ namespace TotallyWorking
         public bool pauseWithGame = true;
         public bool coverWindows = true;
         public bool showPawnNames = true;
+        public bool seeThroughWindow;
         public bool disguiseWindow = true;
         public string windowTitle = "build.log - Notepad";
         public int level; // 0 off, 1 play mode, 2 work mode; kept across restarts
@@ -44,6 +45,7 @@ namespace TotallyWorking
             Scribe_Values.Look(ref pauseWithGame, "pauseWithGame", true);
             Scribe_Values.Look(ref coverWindows, "coverWindows", true);
             Scribe_Values.Look(ref showPawnNames, "showPawnNames", true);
+            Scribe_Values.Look(ref seeThroughWindow, "seeThroughWindow", false);
             Scribe_Values.Look(ref disguiseWindow, "disguiseWindow", true);
             Scribe_Values.Look(ref windowTitle, "windowTitle", "build.log - Notepad");
             Scribe_Values.Look(ref level, "level", 0);
@@ -93,6 +95,12 @@ namespace TotallyWorking
             listing.Begin(inRect);
             listing.Label("TotW_KeyHint".Translate(TotallyWorkingDefOf.TotallyWorking_CycleOverlay.MainKeyLabel));
             listing.Gap();
+            // Window options first: on some screens the bottom of the settings dialog is cut off.
+            listing.CheckboxLabeled("TotW_SeeThroughWindow".Translate(), ref Settings.seeThroughWindow, "TotW_SeeThroughWindow_Desc".Translate());
+            listing.CheckboxLabeled("TotW_DisguiseWindow".Translate(), ref Settings.disguiseWindow, "TotW_DisguiseWindow_Desc".Translate());
+            if (Settings.disguiseWindow)
+                Settings.windowTitle = listing.TextEntryLabeled("TotW_WindowTitle".Translate(), Settings.windowTitle);
+            listing.Gap();
             listing.Label("TotW_LightOpacity".Translate(Mathf.RoundToInt(Settings.lightOpacity * 100)));
             Settings.lightOpacity = Mathf.Round(listing.Slider(Settings.lightOpacity, 0.1f, 1f) * 20f) / 20f;
             listing.CheckboxLabeled("TotW_ShadeOnly".Translate(), ref Settings.shadeOnly, "TotW_ShadeOnly_Desc".Translate());
@@ -115,10 +123,6 @@ namespace TotallyWorking
             listing.CheckboxLabeled("TotW_ShowSummary".Translate(), ref Settings.showSummary, "TotW_ShowSummary_Desc".Translate());
             listing.Gap();
             listing.CheckboxLabeled("TotW_LogOnly".Translate(), ref Settings.logOnly, "TotW_LogOnly_Desc".Translate());
-            listing.Gap();
-            listing.CheckboxLabeled("TotW_DisguiseWindow".Translate(), ref Settings.disguiseWindow, "TotW_DisguiseWindow_Desc".Translate());
-            if (Settings.disguiseWindow)
-                Settings.windowTitle = listing.TextEntryLabeled("TotW_WindowTitle".Translate(), Settings.windowTitle);
             listing.End();
         }
     }

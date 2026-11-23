@@ -75,9 +75,14 @@ namespace TotallyWorking
             if (current.level == 0)
             {
                 WindowDisguise.Restore();
+                WindowAlpha.Restore();
                 wasOn = false;
                 return;
             }
+            if (current.seeThroughWindow)
+                WindowAlpha.Apply(1f - CurrentOpacity);
+            else
+                WindowAlpha.Restore();
             if (current.disguiseWindow)
                 WindowDisguise.Apply(current.windowTitle.NullOrEmpty() ? "build.log - Notepad" : current.windowTitle);
             else
@@ -196,10 +201,14 @@ namespace TotallyWorking
         private void DrawOverlay(Rect screen)
         {
             var settings = TotallyWorkingMod.Settings;
-            float opacity = settings.level == 1 ? settings.lightOpacity : settings.heavyOpacity;
+            float opacity = CurrentOpacity;
             var old = GUI.color;
-            GUI.color = new Color(0f, 0f, 0f, opacity);
-            GUI.DrawTexture(screen, Texture2D.whiteTexture);
+            // With a see-through window the window alpha does the hiding instead of the dark layer.
+            if (!WindowAlpha.Applied)
+            {
+                GUI.color = new Color(0f, 0f, 0f, opacity);
+                GUI.DrawTexture(screen, Texture2D.whiteTexture);
+            }
 
             EnsureStyle(Mathf.RoundToInt(settings.fontSize * Prefs.UIScale));
             // Whole pixels, so every line lands on the same pixel grid.
@@ -272,6 +281,8 @@ namespace TotallyWorking
                 GUI.Label(new Rect(screenPos.x - w / 2f, Screen.height - screenPos.y, w, lineHeight), name, style);
             }
         }
+
+        private static float CurrentOpacity => TotallyWorkingMod.Settings.level == 1 ? TotallyWorkingMod.Settings.lightOpacity : TotallyWorkingMod.Settings.heavyOpacity;
 
         private static bool ShadeOnly => TotallyWorkingMod.Settings.level == 1 && TotallyWorkingMod.Settings.shadeOnly;
 
